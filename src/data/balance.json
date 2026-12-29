@@ -1,0 +1,25 @@
+{
+  "maxLevel": 20,
+  "base": { "hp": 200, "cp": 100, "attack": 20, "agility": 20, "crit": 5, "dodge": 5 },
+  "perLevel": { "hp": 30, "cp": 10, "attack": 3, "agility": 1 },
+  "perAffinity": {
+    "fire": { "damagePct": 1 },
+    "water": { "cp": 6 },
+    "wind": { "agility": 1, "dodge": 0.5 },
+    "lightning": { "crit": 0.5 },
+    "earth": { "hp": 12 }
+  },
+  "affinityJutsuPct": 2,
+  "statPointsPerLevel": 2,
+  "xpCurve": { "linear": 40, "quadratic": 10 },
+  "turnGauge": 1000,
+  "basicAttackPower": 100,
+  "matchup": { "strong": 1.25, "weak": 0.8 },
+  "variance": { "min": 0.9, "max": 1.1 },
+  "critMultiplier": 1.5,
+  "critCap": 50,
+  "dodgeCap": 40,
+  "dodgePerAgilityGap": 0.5,
+  "defenseScale": 100,
+  "chargePctOfMaxCp": 60
+}

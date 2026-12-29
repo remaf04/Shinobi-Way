@@ -1,0 +1,8 @@
+[
+  { "id": "m_first_strike", "name": "First Strike", "grade": "D", "levelReq": 1, "enemies": ["straw_sentinel"], "reward": { "xp": 20, "gold": 30 }, "description": "The straw sentinel in the yard has been moving at night. Settle it." },
+  { "id": "m_toll_road", "name": "The Toll Road", "grade": "D", "levelReq": 1, "enemies": ["road_bandit"], "reward": { "xp": 35, "gold": 50 }, "description": "A bandit is charging merchants to use the village's own bridge." },
+  { "id": "m_cold_kiln", "name": "The Cold Kiln", "grade": "C", "levelReq": 2, "enemies": ["road_bandit", "cinder_monk"], "reward": { "xp": 80, "gold": 110 }, "description": "Someone stole the ember that never goes out. The potters want it back." },
+  { "id": "m_river_debt", "name": "River Debt", "grade": "C", "levelReq": 3, "enemies": ["rill_acolyte"], "reward": { "xp": 90, "gold": 130 }, "description": "The shrine upriver says we owe it a century of water." },
+  { "id": "m_late_letter", "name": "The Late Letter", "grade": "B", "levelReq": 4, "enemies": ["storm_courier", "storm_courier"], "reward": { "xp": 160, "gold": 220 }, "description": "Two couriers, one stolen letter. Only one of them knows it." },
+  { "id": "m_red_horn", "name": "The Red Horn", "grade": "A", "levelReq": 5, "enemies": ["gorou_redhorn"], "reward": { "xp": 300, "gold": 500 }, "description": "Gorou has come down from the quarry, and he remembers who sealed it." }
+]

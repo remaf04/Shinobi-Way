@@ -1,0 +1,7 @@
+[
+  { "id": "academy_wrap", "name": "Academy Wrap", "levelReq": 1, "price": 0, "defense": 10, "hp": 0, "cp": 0, "agility": 0, "dodge": 0, "sprite": { "main": "#2d3a4f", "trim": "#f6efe0", "sash": "#e8432a" } },
+  { "id": "lamplighter_coat", "name": "Lamplighter Coat", "levelReq": 2, "price": 150, "defense": 15, "hp": 20, "cp": 0, "agility": 0, "dodge": 0, "sprite": { "main": "#c33a26", "trim": "#ffd23f", "sash": "#2b2230" } },
+  { "id": "reed_cloak", "name": "Reed Cloak", "levelReq": 4, "price": 380, "defense": 12, "hp": 0, "cp": 0, "agility": 4, "dodge": 4, "sprite": { "main": "#5c7d4a", "trim": "#e6dcae", "sash": "#3a2f25" } },
+  { "id": "inkwell_robe", "name": "Inkwell Robe", "levelReq": 5, "price": 520, "defense": 14, "hp": 0, "cp": 40, "agility": 0, "dodge": 0, "sprite": { "main": "#3f3a66", "trim": "#cfe9f2", "sash": "#7a4fd0" } },
+  { "id": "gate_armor", "name": "Gatekeeper Armor", "levelReq": 7, "price": 980, "defense": 32, "hp": 60, "cp": 0, "agility": -3, "dodge": 0, "sprite": { "main": "#54606b", "trim": "#c33a26", "sash": "#d8b45a" } }
+]

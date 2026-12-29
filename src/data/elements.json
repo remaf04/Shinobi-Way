@@ -1,0 +1,7 @@
+[
+  { "id": "fire", "name": "Fire", "color": "#e8432a", "light": "#ffb347", "beats": "wind", "starterJutsu": "ember_fan" },
+  { "id": "wind", "name": "Wind", "color": "#2f9e6e", "light": "#b9f0cf", "beats": "lightning", "starterJutsu": "paper_gale" },
+  { "id": "lightning", "name": "Lightning", "color": "#7a4fd0", "light": "#ffe45c", "beats": "earth", "starterJutsu": "static_needle" },
+  { "id": "earth", "name": "Earth", "color": "#9a6233", "light": "#e9c48f", "beats": "water", "starterJutsu": "stone_knuckle" },
+  { "id": "water", "name": "Water", "color": "#2478c8", "light": "#a9e2ff", "beats": "fire", "starterJutsu": "undertow_palm" }
+]

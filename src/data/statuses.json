@@ -1,0 +1,6 @@
+[
+  { "id": "burn", "name": "Burn", "turns": 3, "effect": "damage", "basis": "maxHp", "pct": 4, "color": "#e8432a", "description": "Loses 4% of max HP at the start of each turn." },
+  { "id": "bleed", "name": "Bleed", "turns": 2, "effect": "damage", "basis": "hitDamage", "pct": 30, "color": "#a3123a", "description": "Loses 30% of the wounding hit's damage at the start of each turn." },
+  { "id": "drain", "name": "Chakra Drain", "turns": 3, "effect": "cpLoss", "basis": "maxCp", "pct": 10, "color": "#2478c8", "description": "Loses 10% of max CP at the start of each turn. Charging clears it." },
+  { "id": "stun", "name": "Stun", "turns": 1, "effect": "skip", "basis": "none", "pct": 0, "color": "#7a4fd0", "description": "Skips the next turn and cannot dodge until then." }
+]

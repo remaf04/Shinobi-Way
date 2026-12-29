@@ -1,0 +1,44 @@
+[
+  {
+    "id": "straw_sentinel", "name": "Straw Sentinel", "level": 1, "boss": false, "element": "earth",
+    "stats": { "hp": 180, "cp": 50, "attack": 12, "defense": 0, "agility": 14, "crit": 0, "dodge": 0 },
+    "jutsu": [], "weaponStatus": null, "ai": { "jutsuChance": 0, "chargeChance": 0 },
+    "reward": { "xp": 15, "gold": 10 },
+    "sprite": { "skin": "#e3c06a", "hair": "straw", "hairColor": "#c99a3a", "face": "stitched", "main": "#b98a3c", "trim": "#7a5426", "sash": "#7a5426", "weapon": { "shape": "club", "color": "#8a5a2b" }, "scale": 1 }
+  },
+  {
+    "id": "road_bandit", "name": "Road Bandit", "level": 1, "boss": false, "element": "wind",
+    "stats": { "hp": 260, "cp": 100, "attack": 21, "defense": 10, "agility": 18, "crit": 5, "dodge": 5 },
+    "jutsu": ["paper_gale"], "weaponStatus": { "id": "bleed", "chance": 15 }, "ai": { "jutsuChance": 50, "chargeChance": 50 },
+    "reward": { "xp": 30, "gold": 25 },
+    "sprite": { "skin": "#d9a27a", "hair": "topknot", "hairColor": "#3b2a22", "face": "mask", "main": "#5d7a4c", "trim": "#d9c79a", "sash": "#8a3a2a", "weapon": { "shape": "sickle", "color": "#c9d3d8" }, "scale": 1 }
+  },
+  {
+    "id": "cinder_monk", "name": "Cinder Monk", "level": 2, "boss": false, "element": "fire",
+    "stats": { "hp": 230, "cp": 120, "attack": 22, "defense": 8, "agility": 19, "crit": 5, "dodge": 4 },
+    "jutsu": ["ember_fan"], "weaponStatus": null, "ai": { "jutsuChance": 65, "chargeChance": 60 },
+    "reward": { "xp": 45, "gold": 35 },
+    "sprite": { "skin": "#c98d64", "hair": "bald", "hairColor": "#2b2230", "face": "beads", "main": "#e07a2a", "trim": "#ffe0a3", "sash": "#8c1f1a", "weapon": { "shape": "staff", "color": "#8a5a2b" }, "scale": 1.05 }
+  },
+  {
+    "id": "rill_acolyte", "name": "Rill Acolyte", "level": 3, "boss": false, "element": "water",
+    "stats": { "hp": 240, "cp": 140, "attack": 23, "defense": 12, "agility": 21, "crit": 5, "dodge": 6 },
+    "jutsu": ["undertow_palm"], "weaponStatus": null, "ai": { "jutsuChance": 70, "chargeChance": 60 },
+    "reward": { "xp": 60, "gold": 45 },
+    "sprite": { "skin": "#f0cfae", "hair": "long", "hairColor": "#23567d", "face": "calm", "main": "#3f8fc4", "trim": "#eaf7fb", "sash": "#173a5e", "weapon": { "shape": "blade", "color": "#dfe8ea" }, "scale": 1 }
+  },
+  {
+    "id": "storm_courier", "name": "Storm Courier", "level": 3, "boss": false, "element": "lightning",
+    "stats": { "hp": 200, "cp": 120, "attack": 19, "defense": 6, "agility": 29, "crit": 10, "dodge": 10 },
+    "jutsu": ["static_needle"], "weaponStatus": null, "ai": { "jutsuChance": 50, "chargeChance": 50 },
+    "reward": { "xp": 65, "gold": 50 },
+    "sprite": { "skin": "#e9bf98", "hair": "spiky", "hairColor": "#f1d33b", "face": "mask", "main": "#54408f", "trim": "#ffe45c", "sash": "#231a3d", "weapon": { "shape": "kunai", "color": "#dfe8ea" }, "scale": 0.96 }
+  },
+  {
+    "id": "gorou_redhorn", "name": "Gorou Redhorn", "level": 5, "boss": true, "element": "earth",
+    "stats": { "hp": 430, "cp": 160, "attack": 27, "defense": 18, "agility": 16, "crit": 8, "dodge": 0 },
+    "jutsu": ["stone_knuckle", "falling_cairn"], "weaponStatus": { "id": "stun", "chance": 10 }, "ai": { "jutsuChance": 55, "chargeChance": 60 },
+    "reward": { "xp": 180, "gold": 200 },
+    "sprite": { "skin": "#c9442f", "hair": "horns", "hairColor": "#2b1a1a", "face": "oni", "main": "#3a3033", "trim": "#d8b45a", "sash": "#d8b45a", "weapon": { "shape": "club", "color": "#4b5358" }, "scale": 1.25 }
+  }
+]
