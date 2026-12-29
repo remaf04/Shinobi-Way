@@ -14,6 +14,17 @@ export function createBattle(player: Combatant, enemy: Combatant, seed: number):
   return cloneState({ phase: 'turnStart', turn: 0, active: 'player', rng: seed | 0, player, enemy });
 }
 
+/** Spec 11: the next opponent in a mission. HP, CP and cooldowns carry over, after a short rest. */
+export function nextFight(prev: BattleState, enemy: Combatant): BattleState {
+  const s = cloneState({ ...prev, phase: 'turnStart', enemy });
+  const p = s.player;
+  p.hp = Math.min(p.maxHp, p.hp + restAmount(p.maxHp));
+  p.cp = Math.min(p.maxCp, p.cp + restAmount(p.maxCp));
+  Object.assign(p, { gauge: 0, statuses: [], stunWard: false });
+  return s;
+}
+const restAmount = (max: number) => Math.round((max * balance.missionRestPct) / 100);
+
 /** Spec 3. Mutates the gauges and returns who acts. */
 function advanceGauge(s: { player: Combatant; enemy: Combatant }): Side {
   const both = [s.player, s.enemy];
@@ -91,7 +102,7 @@ export function beginTurn(prev: BattleState): Step {
 
 /** Spec 5. */
 function resolveHit(
-  s: BattleState, from: Side, power: number, element: ElementId | null, status: StatusChance | null, emit: (e: EventBody) => void,
+  s: BattleState, from: Side, power: number, element: ElementId | null, status: StatusChance | null, isJutsu: boolean, emit: (e: EventBody) => void,
 ) {
   const attacker = s[from];
   const side = other(from);
@@ -100,7 +111,7 @@ function resolveHit(
   const crit = rollPct(s, critChance(attacker));
   const { min, max } = balance.variance;
   const variance = min + (max - min) * nextRandom(s);
-  const amount = damage(attacker, target, power, element, crit, variance);
+  const amount = damage(attacker, target, power, element, crit, variance, isJutsu);
   target.hp = Math.max(0, target.hp - amount);
   emit({ type: 'hit', side, amount, crit, matchup: matchup(element, target.element) });
   if (target.hp <= 0) return knockOut(s, side, emit);
@@ -142,10 +153,10 @@ export function act(prev: BattleState, action: Action): Step {
     c.cp -= j.cp;
     c.cooldowns[j.id] = j.cooldown + 1; // reduced at the start of the user's next turn
     emit({ type: 'use', side, action });
-    resolveHit(s, side, j.power, j.element, j.status, emit);
+    resolveHit(s, side, j.power, j.element, j.status, true, emit);
   } else {
     emit({ type: 'use', side, action });
-    resolveHit(s, side, balance.basicAttackPower, null, c.weaponStatus, emit);
+    resolveHit(s, side, balance.basicAttackPower, null, c.weaponStatus, false, emit);
   }
   return { state: s, events };
 }

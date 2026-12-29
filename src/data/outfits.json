@@ -1,7 +1,12 @@
 [
-  { "id": "academy_wrap", "name": "Academy Wrap", "levelReq": 1, "price": 0, "defense": 10, "hp": 0, "cp": 0, "agility": 0, "dodge": 0, "sprite": { "main": "#2d3a4f", "trim": "#f6efe0", "sash": "#e8432a" } },
-  { "id": "lamplighter_coat", "name": "Lamplighter Coat", "levelReq": 2, "price": 150, "defense": 15, "hp": 20, "cp": 0, "agility": 0, "dodge": 0, "sprite": { "main": "#c33a26", "trim": "#ffd23f", "sash": "#2b2230" } },
-  { "id": "reed_cloak", "name": "Reed Cloak", "levelReq": 4, "price": 380, "defense": 12, "hp": 0, "cp": 0, "agility": 4, "dodge": 4, "sprite": { "main": "#5c7d4a", "trim": "#e6dcae", "sash": "#3a2f25" } },
-  { "id": "inkwell_robe", "name": "Inkwell Robe", "levelReq": 5, "price": 520, "defense": 14, "hp": 0, "cp": 40, "agility": 0, "dodge": 0, "sprite": { "main": "#3f3a66", "trim": "#cfe9f2", "sash": "#7a4fd0" } },
-  { "id": "gate_armor", "name": "Gatekeeper Armor", "levelReq": 7, "price": 980, "defense": 32, "hp": 60, "cp": 0, "agility": -3, "dodge": 0, "sprite": { "main": "#54606b", "trim": "#c33a26", "sash": "#d8b45a" } }
+  {"id": "academy_wrap", "name": "Academy Wrap", "levelReq": 1, "price": 0, "defense": 10, "hp": 0, "cp": 0, "agility": 0, "dodge": 0, "sprite": {"main": "#2d3a4f", "trim": "#f6efe0", "sash": "#e8432a"}},
+  {"id": "lamplighter_coat", "name": "Lamplighter Coat", "levelReq": 2, "price": 120, "defense": 15, "hp": 20, "cp": 0, "agility": 0, "dodge": 0, "sprite": {"main": "#c33a26", "trim": "#ffd23f", "sash": "#2b2230"}},
+  {"id": "reed_cloak", "name": "Reed Cloak", "levelReq": 4, "price": 320, "defense": 14, "hp": 0, "cp": 0, "agility": 4, "dodge": 4, "sprite": {"main": "#5c7d4a", "trim": "#e6dcae", "sash": "#3a2f25"}},
+  {"id": "inkwell_robe", "name": "Inkwell Robe", "levelReq": 5, "price": 440, "defense": 17, "hp": 0, "cp": 40, "agility": 0, "dodge": 0, "sprite": {"main": "#3f3a66", "trim": "#cfe9f2", "sash": "#7a4fd0"}},
+  {"id": "gate_armor", "name": "Gatekeeper Armor", "levelReq": 7, "price": 800, "defense": 30, "hp": 50, "cp": 0, "agility": -3, "dodge": 0, "sprite": {"main": "#54606b", "trim": "#c33a26", "sash": "#d8b45a"}},
+  {"id": "kilnfire_mail", "name": "Kilnfire Mail", "levelReq": 10, "price": 1300, "defense": 36, "hp": 70, "cp": 0, "agility": 0, "dodge": 0, "sprite": {"main": "#8a2f1c", "trim": "#ffb347", "sash": "#2b2230"}},
+  {"id": "heron_mantle", "name": "Heron Mantle", "levelReq": 12, "price": 1700, "defense": 30, "hp": 0, "cp": 0, "agility": 5, "dodge": 8, "sprite": {"main": "#eef3f5", "trim": "#2478c8", "sash": "#1f3b57"}},
+  {"id": "deepwell_robe", "name": "Deepwell Robe", "levelReq": 14, "price": 2100, "defense": 36, "hp": 40, "cp": 90, "agility": 0, "dodge": 0, "sprite": {"main": "#173a5e", "trim": "#7fe0ff", "sash": "#0f2238"}},
+  {"id": "drumguard_vest", "name": "Drumguard Vest", "levelReq": 16, "price": 2600, "defense": 46, "hp": 100, "cp": 0, "agility": 0, "dodge": 0, "sprite": {"main": "#6b3fa0", "trim": "#ffe45c", "sash": "#2b2230"}},
+  {"id": "stonewarden_plate", "name": "Stonewarden Plate", "levelReq": 18, "price": 3300, "defense": 62, "hp": 150, "cp": 0, "agility": -4, "dodge": 0, "sprite": {"main": "#7d6a55", "trim": "#e9c48f", "sash": "#3a3033"}}
 ]

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Face, Hair, SpriteLook, WeaponSprite } from '../game/types';
+import type { Face, Hair, OutfitSprite, SpriteLook, WeaponSprite } from '../game/types';
 
 // Every layer draws in a 200x240 box, facing right, feet at y=228 (spec 13).
 // Replace any layer's contents with <image width="200" height="240" href="..."/> to use PNG art.
@@ -82,6 +82,19 @@ const HAIR: Record<Hair, (color: string, look: SpriteLook) => ReactNode> = {
       <path d="M66 82 C54 22 156 16 149 74 L138 58 L128 70 L112 54 L96 70 L84 62 L80 84 Z" fill={c} {...line} />
     </>
   ),
+  ponytail: (c, l) => (
+    <>
+      <path d="M72 44 C44 30 28 52 34 84 C36 104 24 114 18 120 C44 122 58 100 56 78 C56 66 64 58 76 58 Z" fill={c} {...line} />
+      <path d="M66 80 C54 24 156 18 149 70 C132 62 124 52 116 50 C104 62 88 66 78 66 L76 84 Z" fill={c} {...line} />
+      <path d="M66 40 L78 56" stroke={l.sash} strokeWidth="9" strokeLinecap="round" />
+    </>
+  ),
+  bob: (c) => (
+    <>
+      <path d="M70 58 C52 74 54 100 60 118 C72 120 82 112 84 100 L82 76 Z" fill={c} {...line} />
+      <path d="M64 84 C50 20 160 16 150 76 C132 72 100 72 82 66 L80 86 Z" fill={c} {...line} />
+    </>
+  ),
   straw: (c, l) => (
     <>
       <path d="M74 60 L60 84 M84 60 L74 86 M142 60 L152 80" stroke={c} strokeWidth="7" strokeLinecap="round" />
@@ -113,6 +126,14 @@ const WeaponArm = ({ look }: { look: SpriteLook }) => (
     <path d="M120 120 C136 122 144 132 146 144 L130 152 C124 146 118 142 112 140 Z" fill={look.main} />
     <circle cx="149" cy="142" r="11" fill={look.skin} />
   </g>
+);
+
+/** A weapon or an outfit on its own, for shop shelves. */
+export const WeaponIcon = ({ sprite }: { sprite: WeaponSprite }) => (
+  <svg viewBox={sprite.shape === 'staff' || sprite.shape === 'katana' ? '85 15 120 195' : '108 48 92 120'} aria-hidden="true"><g transform="rotate(28 150 112)" {...line}>{WEAPONS[sprite.shape](sprite.color)}</g></svg>
+);
+export const OutfitIcon = ({ sprite }: { sprite: OutfitSprite }) => (
+  <svg viewBox="56 98 96 100" aria-hidden="true"><Outfit {...sprite} /></svg>
 );
 
 export type Pose = 'idle' | 'attack' | 'cast' | 'charge' | 'hurt' | 'dodge' | 'stunned' | 'ko' | 'win';

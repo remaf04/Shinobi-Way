@@ -31,4 +31,5 @@ export const getStatus = lookup('status', statuses);
 export const getJutsu = lookup('jutsu', jutsuList);
 export const getWeapon = lookup('weapon', weapons);
 export const getOutfit = lookup('outfit', outfits);
+export const getMission = lookup('mission', missions);
 export const getEnemy = lookup('enemy', enemies);

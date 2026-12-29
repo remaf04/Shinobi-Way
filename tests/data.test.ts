@@ -17,7 +17,7 @@ it('has no broken references', () => {
     expect(s.chance).toBeGreaterThan(0);
     expect(s.chance).toBeLessThanOrEqual(100);
   }
-  for (const j of d.jutsuList) expect(ids(d.elements)).toContain(j.element);
+  for (const j of d.jutsuList) if (j.element) expect(ids(d.elements)).toContain(j.element);
   for (const e of d.enemies) {
     expect(ids(d.elements)).toContain(e.element);
     for (const j of e.jutsu) {
@@ -25,7 +25,11 @@ it('has no broken references', () => {
       expect(d.getJutsu(j).cp).toBeLessThanOrEqual(e.stats.cp);
     }
   }
-  for (const m of d.missions) for (const e of m.enemies) expect(ids(d.enemies)).toContain(e);
+  for (const m of d.missions) for (const f of m.enemies) {
+    expect(ids(d.enemies)).toContain(f.id);
+    expect(f.level).toBeGreaterThanOrEqual(d.getEnemy(f.id).level);
+    expect(f.level).toBeLessThanOrEqual(m.levelReq + 2);
+  }
   for (const el of d.elements) expect(d.getJutsu(el.starterJutsu)).toMatchObject({ element: el.id, price: 0, levelReq: 1 });
 });
 

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getEnemy, getJutsu } from '../game/data';
-import { act, beginTurn, chooseEnemyAction, createBattle, other, previewOrder } from '../game/engine';
+import { act, beginTurn, chooseEnemyAction, createBattle, nextFight, other, previewOrder } from '../game/engine';
 import { enemyCombatant, playerCombatant } from '../game/formulas';
-import type { Action, BattleEvent, BattleState, Combatant, ElementId, Side } from '../game/types';
+import type { Action, BattleEvent, BattleState, Combatant, ElementId, Fight, Side } from '../game/types';
 import type { Pose } from '../sprites/Fighter';
 import type { Save } from '../state/save';
 import { describe, type Line } from './describe';
@@ -10,7 +10,9 @@ import { describe, type Line } from './describe';
 export interface View {
   player: Combatant; enemy: Combatant;
   poses: Record<Side, Pose>;
-  shot: { from: Side; element: ElementId } | null;
+  shot: { from: Side; element: ElementId | null } | null;
+  /** Which of the mission's fights this is, from 0. */
+  fight: number;
   caption: Line | null;
   log: (Line & { id: number })[];
   order: Side[];
@@ -19,10 +21,12 @@ export interface View {
 }
 
 const IDLE: View['poses'] = { player: 'idle', enemy: 'idle' };
-const start = (save: Save) =>
-  createBattle(playerCombatant(save), enemyCombatant(getEnemy(save.sandbox.enemyId), save.level), Math.floor(Math.random() * 2 ** 31));
+const foe = (f: Fight) => enemyCombatant(getEnemy(f.id), f.level);
+const start = (save: Save, fights: Fight[]) =>
+  createBattle(playerCombatant(save), foe(fights[0]), Math.floor(Math.random() * 2 ** 31));
 
-const viewOf = (s: BattleState): View => ({
+const viewOf = (s: BattleState, fight: number): View => ({
+  fight,
   player: s.player, enemy: s.enemy, poses: IDLE, shot: null, caption: null, log: [], order: previewOrder(s, 6), phase: s.phase,
 });
 
@@ -45,11 +49,14 @@ function staging(e: BattleEvent): { poses: View['poses']; ms: number; shot?: Vie
   }
 }
 
-/** Drives the state machine in spec 9 and plays back its events. */
-export function useBattle(save: Save, onEnd: (won: boolean) => void) {
-  const [round, setRound] = useState(0);
-  const [first] = useState(() => start(save));
-  const [view, setView] = useState<View>(() => viewOf(first));
+/**
+ * Drives the state machine in spec 9 and plays back its events.
+ * The ninja and the fights are read once, on mount. Remount to start again.
+ */
+export function useBattle(save: Save, fights: Fight[], onEnd: (won: boolean) => void) {
+  const [first] = useState(() => start(save, fights));
+  const [view, setView] = useState<View>(() => viewOf(first, 0));
+  const fightsRef = useRef(fights);
   const saveRef = useRef(save);
   saveRef.current = save;
   const endRef = useRef(onEnd);
@@ -77,10 +84,23 @@ export function useBattle(save: Save, onEnd: (won: boolean) => void) {
     }
 
     async function run() {
-      let s = start(saveRef.current);
-      setView(viewOf(s));
+      let s = first;
+      let fight = 0;
+      setView(viewOf(s, fight));
       await wait(500);
-      while (live && s.phase !== 'won' && s.phase !== 'lost') {
+      while (live && s.phase !== 'lost') {
+        if (s.phase === 'won') {
+          const next = fightsRef.current[fight + 1];
+          if (!next) break;
+          await wait(900);
+          if (!live) return;
+          s = nextFight(s, foe(next));
+          fight += 1;
+          const line: Line = { text: `${s.player.name} catches a breath. ${s.enemy.name} steps in.`, tone: 'plain' };
+          setView((v) => ({ ...viewOf(s, fight), caption: line, log: [...v.log, { ...line, id: lineId++ }] }));
+          await wait(1500);
+          continue;
+        }
         const opened = beginTurn(s);
         s = opened.state;
         setView((v) => ({ ...v, phase: 'turnStart', order: [s.active, ...previewOrder(s, 5)] }));
@@ -113,13 +133,12 @@ export function useBattle(save: Save, onEnd: (won: boolean) => void) {
       answer.current = null;
       window.clearTimeout(timer);
     };
-  }, [round]);
+  }, [first]);
 
   const choose = useCallback((action: Action) => {
     const reply = answer.current;
     answer.current = null; // a double tap must not queue a second action
     reply?.(action);
   }, []);
-  const restart = useCallback(() => setRound((n) => n + 1), []);
-  return { view, choose, restart };
+  return { view, choose };
 }

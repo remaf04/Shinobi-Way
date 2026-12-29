@@ -1,7 +1,12 @@
 [
-  { "id": "training_kunai", "name": "Training Kunai", "levelReq": 1, "price": 0, "attack": 4, "agility": 0, "crit": 0, "status": { "id": "bleed", "chance": 10 }, "sprite": { "shape": "kunai", "color": "#c9d3d8" } },
-  { "id": "courier_tanto", "name": "Courier's Tanto", "levelReq": 2, "price": 120, "attack": 7, "agility": 2, "crit": 2, "status": null, "sprite": { "shape": "blade", "color": "#dfe8ea" } },
-  { "id": "orchard_sickle", "name": "Orchard Sickle", "levelReq": 3, "price": 260, "attack": 9, "agility": 0, "crit": 0, "status": { "id": "bleed", "chance": 30 }, "sprite": { "shape": "sickle", "color": "#b8c4b0" } },
-  { "id": "gate_katana", "name": "Gatekeeper's Katana", "levelReq": 5, "price": 600, "attack": 16, "agility": 0, "crit": 5, "status": null, "sprite": { "shape": "katana", "color": "#eef3f5" } },
-  { "id": "bell_club", "name": "Bell Club", "levelReq": 7, "price": 900, "attack": 24, "agility": -4, "crit": 0, "status": { "id": "stun", "chance": 12 }, "sprite": { "shape": "club", "color": "#6f7f86" } }
+  {"id": "training_kunai", "name": "Training Kunai", "levelReq": 1, "price": 0, "attack": 4, "agility": 0, "crit": 0, "status": {"id": "bleed", "chance": 10}, "sprite": {"shape": "kunai", "color": "#c9d3d8"}},
+  {"id": "courier_tanto", "name": "Courier's Tanto", "levelReq": 2, "price": 100, "attack": 7, "agility": 2, "crit": 2, "status": null, "sprite": {"shape": "blade", "color": "#dfe8ea"}},
+  {"id": "orchard_sickle", "name": "Orchard Sickle", "levelReq": 3, "price": 220, "attack": 9, "agility": 0, "crit": 0, "status": {"id": "bleed", "chance": 30}, "sprite": {"shape": "sickle", "color": "#b8c4b0"}},
+  {"id": "gate_katana", "name": "Gatekeeper's Katana", "levelReq": 5, "price": 480, "attack": 14, "agility": 0, "crit": 5, "status": null, "sprite": {"shape": "katana", "color": "#eef3f5"}},
+  {"id": "bell_club", "name": "Bell Club", "levelReq": 7, "price": 750, "attack": 20, "agility": -3, "crit": 0, "status": {"id": "stun", "chance": 12}, "sprite": {"shape": "club", "color": "#6f7f86"}},
+  {"id": "heron_kunai", "name": "Heron Kunai", "levelReq": 9, "price": 1000, "attack": 17, "agility": 4, "crit": 10, "status": null, "sprite": {"shape": "kunai", "color": "#a9e2ff"}},
+  {"id": "moonrise_sickle", "name": "Moonrise Sickle", "levelReq": 11, "price": 1400, "attack": 25, "agility": 0, "crit": 3, "status": {"id": "bleed", "chance": 40}, "sprite": {"shape": "sickle", "color": "#ffe9a8"}},
+  {"id": "stormcaller_staff", "name": "Stormcaller Staff", "levelReq": 13, "price": 1800, "attack": 28, "agility": 2, "crit": 0, "status": {"id": "stun", "chance": 14}, "sprite": {"shape": "staff", "color": "#7a4fd0"}},
+  {"id": "riverglass_katana", "name": "Riverglass Katana", "levelReq": 16, "price": 2500, "attack": 36, "agility": 0, "crit": 10, "status": null, "sprite": {"shape": "katana", "color": "#9fe3e0"}},
+  {"id": "quarry_breaker", "name": "Quarry Breaker", "levelReq": 18, "price": 3200, "attack": 46, "agility": -4, "crit": 0, "status": {"id": "stun", "chance": 16}, "sprite": {"shape": "club", "color": "#8c4a3a"}}
 ]

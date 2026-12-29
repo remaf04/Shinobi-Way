@@ -7,10 +7,13 @@ const average = (enemyId: string, setup: Setup) => {
   return { win: all.reduce((a, x) => a + x.win, 0) / 5, turns: all.reduce((a, x) => a + x.turns, 0) / 5, all };
 };
 
+/** The enemies a new player meets. Later ones are covered by career.test.ts. */
+const starters = enemies.filter((e) => e.level <= 5);
+
 describe('balance targets (spec 14), level 1', () => {
-  const r = Object.fromEntries(enemies.map((e) => [e.id, average(e.id, {})]));
+  const r = Object.fromEntries(starters.map((e) => [e.id, average(e.id, {})]));
   it('reports win rates', () => {
-    for (const e of enemies) {
+    for (const e of starters) {
       const x = r[e.id];
       console.log(`${e.name.padEnd(15)} ${x.win.toFixed(0).padStart(3)}% in ${x.turns.toFixed(1)} turns | ` +
         elements.map((el, i) => `${el.id} ${x.all[i].win.toFixed(0)}%`).join(', ') +
@@ -33,7 +36,7 @@ describe('balance targets (spec 14), level 1', () => {
 });
 
 describe('affinity targets (spec 14), level 10', () => {
-  const foes = enemies.filter((e) => !e.boss && e.jutsu.length);
+  const foes = enemies.filter((e) => !e.boss && e.jutsu.length && e.level <= 5);
   const rate = (pointsFor: (own: string) => string | null) => {
     let sum = 0;
     for (const el of elements) for (const foe of foes) {

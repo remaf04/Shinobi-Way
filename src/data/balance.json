@@ -12,6 +12,8 @@
   "enemyPerLevel": { "hp": 40, "cp": 10, "attack": 4, "agility": 1 },
   "affinityJutsuPct": 2,
   "statPointsPerLevel": 2,
+  "maxEquippedJutsu": 4,
+  "missionRestPct": 40,
   "enemyRewardGrowthPct": 50,
   "xpCurve": { "linear": 40, "quadratic": 10 },
   "turnGauge": 1000,

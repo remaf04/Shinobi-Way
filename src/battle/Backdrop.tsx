@@ -1,6 +1,6 @@
 const INK = '#1b1720';
 
-const Pagoda = ({ x, y, s }: { x: number; y: number; s: number }) => (
+export const Pagoda = ({ x, y, s }: { x: number; y: number; s: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth="4" strokeLinejoin="round">
     <path d="M-62 0 V-52 H62 V0 Z" fill="#f3e2c2" />
     <path d="M-42 0 V-36 H-18 V0 Z M18 0 V-36 H42 V0 Z" fill="#7b4a35" />
@@ -21,7 +21,7 @@ const Lantern = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-export const Backdrop = () => (
+export const Backdrop = ({ pagodas = true }: { pagodas?: boolean }) => (
   <svg className="backdrop" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <rect width="1200" height="620" fill="#6cc5cf" />
     <circle cx="600" cy="250" r="150" fill="#fff0bd" />
@@ -31,10 +31,10 @@ export const Backdrop = () => (
     </g>
     <path d="M0 400 L150 230 L260 330 L420 190 L590 360 L760 220 L900 330 L1040 210 L1200 350 V620 H0 Z" fill="#4a9fa8" />
     <path d="M0 440 C160 350 300 360 460 410 C640 340 800 350 960 400 C1060 350 1140 360 1200 380 V620 H0 Z" fill="#3f8a63" />
-    <Pagoda x={150} y={442} s={0.95} />
+    {pagodas && <><Pagoda x={150} y={442} s={0.95} />
     <Pagoda x={395} y={440} s={0.62} />
     <Pagoda x={835} y={440} s={0.7} />
-    <Pagoda x={1065} y={444} s={1.05} />
+    <Pagoda x={1065} y={444} s={1.05} /></>}
     <g stroke={INK} strokeWidth="4">
       <rect x="-10" y="428" width="1220" height="46" fill="#f3e2c2" />
       <path d="M-10 432 H1210 V416 H-10 Z" fill="#5a4a52" />

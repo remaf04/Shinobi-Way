@@ -75,9 +75,10 @@ export const critChance = (c: Combatant) => clamp(c.crit, 0, b.critCap);
 
 /** Spec 5, step 4. Rounds once, at the end. */
 export function damage(
-  attacker: Combatant, defender: Combatant, power: number, element: ElementId | null, crit: boolean, variance: number,
+  attacker: Combatant, defender: Combatant, power: number, element: ElementId | null, crit: boolean, variance: number, isJutsu = element !== null,
 ): number {
-  const bonus = attacker.damageBonus + (element ? attacker.jutsuBonus + b.affinityJutsuPct * attacker.affinity[element] : 0);
+  const bonus = attacker.damageBonus + (isJutsu ? attacker.jutsuBonus : 0)
+    + (element ? b.affinityJutsuPct * attacker.affinity[element] : 0);
   const raw = attacker.attack * (power / 100) * (1 + bonus / 100) * matchup(element, defender.element)
     * (crit ? b.critMultiplier + attacker.critBonus / 100 : 1) * variance * (b.defenseScale / (b.defenseScale + defender.defense));
   return Math.max(1, Math.round(raw));

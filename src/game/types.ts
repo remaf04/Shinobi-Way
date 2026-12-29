@@ -10,7 +10,7 @@ export interface StatusDef {
   effect: 'damage' | 'cpLoss' | 'skip'; basis: 'maxHp' | 'hitDamage' | 'maxCp' | 'none'; pct: number;
 }
 export interface Jutsu {
-  id: string; name: string; element: ElementId; rank: number; levelReq: number; price: number;
+  id: string; name: string; element: ElementId | null; rank: number; levelReq: number; price: number;
   power: number; cp: number; cooldown: number; status: StatusChance | null; fx: 'projectile'; description: string;
 }
 export type WeaponShape = 'kunai' | 'blade' | 'katana' | 'sickle' | 'club' | 'staff';
@@ -24,7 +24,7 @@ export interface Outfit {
   id: string; name: string; levelReq: number; price: number; defense: number; hp: number; cp: number;
   agility: number; dodge: number; sprite: OutfitSprite;
 }
-export type Hair = 'spiky' | 'topknot' | 'bald' | 'long' | 'straw' | 'horns';
+export type Hair = 'spiky' | 'topknot' | 'bald' | 'long' | 'straw' | 'horns' | 'ponytail' | 'bob';
 export type Face = 'plain' | 'mask' | 'stitched' | 'beads' | 'calm' | 'oni';
 export interface SpriteLook extends OutfitSprite {
   skin: string; hair: Hair; hairColor: string; face: Face; weapon: WeaponSprite; scale: number;
@@ -36,8 +36,10 @@ export interface Enemy {
   jutsu: string[]; weaponStatus: StatusChance | null; ai: { jutsuChance: number; chargeChance: number };
   reward: Reward; sprite: SpriteLook;
 }
+/** One opponent, and the level it is fought at. */
+export interface Fight { id: string; level: number }
 export interface Mission {
-  id: string; name: string; grade: string; levelReq: number; enemies: string[]; reward: Reward; description: string;
+  id: string; name: string; grade: string; levelReq: number; enemies: Fight[]; reward: Reward; description: string;
 }
 
 export interface ActiveStatus { id: StatusId; turns: number; amount: number }
