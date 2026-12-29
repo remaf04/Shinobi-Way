@@ -20,7 +20,7 @@ export interface View {
 
 const IDLE: View['poses'] = { player: 'idle', enemy: 'idle' };
 const start = (save: Save) =>
-  createBattle(playerCombatant(save), enemyCombatant(getEnemy(save.sandbox.enemyId)), Math.floor(Math.random() * 2 ** 31));
+  createBattle(playerCombatant(save), enemyCombatant(getEnemy(save.sandbox.enemyId), save.level), Math.floor(Math.random() * 2 ** 31));
 
 const viewOf = (s: BattleState): View => ({
   player: s.player, enemy: s.enemy, poses: IDLE, shot: null, caption: null, log: [], order: previewOrder(s, 6), phase: s.phase,
@@ -46,12 +46,14 @@ function staging(e: BattleEvent): { poses: View['poses']; ms: number; shot?: Vie
 }
 
 /** Drives the state machine in spec 9 and plays back its events. */
-export function useBattle(save: Save) {
+export function useBattle(save: Save, onEnd: (won: boolean) => void) {
   const [round, setRound] = useState(0);
   const [first] = useState(() => start(save));
   const [view, setView] = useState<View>(() => viewOf(first));
   const saveRef = useRef(save);
   saveRef.current = save;
+  const endRef = useRef(onEnd);
+  endRef.current = onEnd;
   const answer = useRef<((a: Action) => void) | null>(null);
 
   useEffect(() => {
@@ -101,7 +103,9 @@ export function useBattle(save: Save) {
         s = done.state;
         await play(done.events);
       }
-      if (live) setView((v) => ({ ...v, phase: s.phase }));
+      if (!live) return;
+      setView((v) => ({ ...v, phase: s.phase }));
+      endRef.current(s.phase === 'won'); // once per battle, so the reward is paid once
     }
     void run();
     return () => {

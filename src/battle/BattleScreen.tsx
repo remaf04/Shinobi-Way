@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { balance, elements, enemies, getElement, getEnemy, getJutsu, getOutfit, getStatus, getWeapon } from '../game/data';
 import { blockedReason } from '../game/engine';
-import { chargeAmount } from '../game/formulas';
+import { chargeAmount, enemyLevel, enemyReward } from '../game/formulas';
 import type { Action, Combatant, ElementId, Side, SpriteLook } from '../game/types';
 import { Fighter, type Pose } from '../sprites/Fighter';
 import { Icon } from '../sprites/Icons';
 import { loadSave, withElement, writeSave, type Save } from '../state/save';
+import { gainReward } from '../game/progression';
+import { ResultModal, type Result } from '../ui/ResultModal';
+import { TrainingModal } from '../ui/TrainingModal';
 import { Backdrop } from './Backdrop';
 import { useBattle } from './useBattle';
 
@@ -46,13 +49,29 @@ const REASONS = { cooldown: 'On cooldown', cp: 'Not enough CP', unknown: 'Not le
 
 export function BattleScreen() {
   const [save, setSave] = useState<Save>(loadSave);
-  const { view, choose, restart } = useBattle(save);
+  const [result, setResult] = useState<Result | null>(null);
+  const [training, setTraining] = useState(false);
+  const { view, choose, restart } = useBattle(save, (won) => {
+    const e = getEnemy(save.sandbox.enemyId);
+    const reward = won ? enemyReward(e, save.level) : { xp: 0, gold: 0 };
+    const after = won ? gainReward(save, reward) : save;
+    if (won) keep(after);
+    setTraining(false);
+    setResult({ won, foe: e, reward, before: save, after });
+  });
   const log = useRef<HTMLOListElement>(null);
 
-  const update = (next: Save, restartToo: boolean) => {
+  const keep = (next: Save) => {
     setSave(next);
     writeSave(next);
-    if (restartToo) restart();
+  };
+  const again = () => {
+    setResult(null);
+    restart();
+  };
+  const update = (next: Save, restartToo: boolean) => {
+    keep(next);
+    if (restartToo) again();
   };
 
   const { player, enemy, phase } = view;
@@ -83,7 +102,7 @@ export function BattleScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLSelectElement) return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || result || training || e.target instanceof HTMLSelectElement) return;
       press(e.key);
     };
     window.addEventListener('keydown', onKey);
@@ -96,7 +115,7 @@ export function BattleScreen() {
   return (
     <main style={css({ '--speed': speed })}>
       <header>
-        <h1>Lantern Shinobi</h1>
+        <h1>Shinobi Way</h1>
         <label>Your element
           <select id="element" value={save.element} onChange={(e) => update(withElement(save, e.target.value as ElementId), true)}>
             {elements.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
@@ -104,11 +123,12 @@ export function BattleScreen() {
         </label>
         <label>Opponent
           <select id="opponent" value={save.sandbox.enemyId} onChange={(e) => update({ ...save, sandbox: { ...save.sandbox, enemyId: e.target.value } }, true)}>
-            {enemies.map((x) => <option key={x.id} value={x.id}>{x.name}, Lv {x.level} {getElement(x.element).name}{x.boss ? ' (boss)' : ''}</option>)}
+            {enemies.map((x) => <option key={x.id} value={x.id}>{x.name}, Lv {enemyLevel(x, save.level)} {getElement(x.element).name}{x.boss ? ' (boss)' : ''}</option>)}
           </select>
         </label>
+        <button type="button" className={save.statPoints ? 'train ready' : 'train'} onClick={() => setTraining(true)}>Training{save.statPoints ? ` (${save.statPoints})` : ''}</button>
         <button type="button" aria-pressed={speed === 2} onClick={() => update({ ...save, sandbox: { ...save.sandbox, speed: speed === 1 ? 2 : 1 } }, false)}>Fast {speed === 2 ? 'on' : 'off'}</button>
-        <button type="button" onClick={restart}>Restart</button>
+        <button type="button" onClick={again}>Restart</button>
       </header>
 
       <div className="stage"><div className="field">
@@ -127,7 +147,7 @@ export function BattleScreen() {
         {over && (
           <div className={`result ${phase}`}>
             <strong>{phase === 'won' ? 'Victory' : 'Defeat'}</strong>
-            <button type="button" autoFocus onClick={restart}>Fight again</button>
+            <button type="button" onClick={again}>Fight again</button>
           </div>
         )}
       </div></div>
@@ -149,6 +169,12 @@ export function BattleScreen() {
           {view.log.map((l) => <li key={l.id} className={l.tone}>{l.text}</li>)}
         </ol>
       </div>
+
+      {result && <ResultModal result={result} save={save} onChange={keep} onAgain={again} onClose={() => setResult(null)} />}
+      {training && !result && (
+        <TrainingModal save={save} inBattle={!over} onChange={keep} onClose={() => setTraining(false)}
+          onStartOver={(fresh) => { setTraining(false); update(fresh, true); }} />
+      )}
     </main>
   );
 }

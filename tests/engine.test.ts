@@ -17,7 +17,7 @@ describe('formulas', () => {
     const s = newSave();
     s.level = 5;
     s.affinity = { fire: 3, water: 2, wind: 4, lightning: 6, earth: 1 };
-    expect(playerCombatant(s)).toMatchObject({ maxHp: 332, maxCp: 152, attack: 36, agility: 28, crit: 8, dodge: 7, damageBonus: 3 });
+    expect(playerCombatant(s)).toMatchObject({ maxHp: 325, maxCp: 156, attack: 36, agility: 25, crit: 11, dodge: 7, damageBonus: 4.5, jutsuBonus: 3, critBonus: 12 });
   });
   it('matches the worked example in the spec', () => {
     expect(damage(player(), enemy(), 220, 'fire', false, 1)).toBe(60);

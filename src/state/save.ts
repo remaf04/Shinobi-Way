@@ -1,8 +1,11 @@
-import { elements, enemies, getElement, jutsuList, outfits, weapons } from '../game/data';
-import { noAffinity, type PlayerBuild } from '../game/formulas';
+import { balance, elements, enemies, getElement, jutsuList, outfits, weapons } from '../game/data';
+import { clamp, noAffinity, type PlayerBuild } from '../game/formulas';
+import { refundPoints, spentPoints, totalPoints, xpToNext } from '../game/progression';
 import type { ElementId, Hair } from '../game/types';
 
-const KEY = 'lantern-shinobi.save';
+const KEY = 'shinobi-way.save';
+/** Used while the game was called Lantern Shinobi. Read only when KEY is empty. */
+const OLD_KEY = 'lantern-shinobi.save';
 
 export interface Save extends PlayerBuild {
   version: 1;
@@ -29,10 +32,16 @@ export function normalize(raw: unknown): Save {
   const d = newSave();
   if (!isObject(raw) || raw.version !== 1) return d;
   const s = { ...d, ...raw } as Save;
-  for (const k of ['level', 'xp', 'gold', 'statPoints'] as const) if (!Number.isFinite(s[k])) s[k] = d[k];
+  for (const k of ['level', 'xp', 'gold', 'statPoints'] as const) s[k] = Number.isFinite(s[k]) ? Math.max(0, Math.floor(s[k])) : d[k];
+  s.level = clamp(s.level, 1, balance.maxLevel);
+  s.xp = s.level === balance.maxLevel ? 0 : Math.min(s.xp, xpToNext(s.level) - 1);
   if (typeof s.name !== 'string') s.name = d.name;
   if (!known(elements, s.element)) s.element = d.element;
   s.affinity = { ...d.affinity, ...(isObject(raw.affinity) ? raw.affinity : {}) };
+  const points = Object.values(s.affinity);
+  // Points that do not add up are handed back rather than lost.
+  const sane = points.length === elements.length && points.every((n) => Number.isInteger(n) && n >= 0);
+  if (!sane || spentPoints(s.affinity) + s.statPoints !== totalPoints(s.level)) Object.assign(s, refundPoints(s));
   s.look = { ...d.look, ...(isObject(raw.look) ? raw.look : {}) };
   s.sandbox = { ...d.sandbox, ...(isObject(raw.sandbox) ? raw.sandbox : {}) };
   if (!known(enemies, s.sandbox.enemyId)) s.sandbox.enemyId = d.sandbox.enemyId;
@@ -52,7 +61,7 @@ export function normalize(raw: unknown): Save {
 
 export function loadSave(): Save {
   try {
-    return normalize(JSON.parse(localStorage.getItem(KEY) ?? 'null'));
+    return normalize(JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY) ?? 'null'));
   } catch {
     return newSave();
   }

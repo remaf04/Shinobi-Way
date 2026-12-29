@@ -1,6 +1,6 @@
-# Lantern Shinobi: game spec
+# Shinobi Way: game spec
 
-A turn-based 2D ninja RPG for the browser, in the spirit of the Facebook-era ninja RPGs. All names, characters and art are original. "Lantern Shinobi" is a working title.
+A turn-based 2D ninja RPG for the browser, in the spirit of the Facebook-era ninja RPGs. All names, characters and art are original.
 
 **This file is the source of truth.** If code and spec disagree, the code is wrong. To change a rule, change it here first, then in `src/data/balance.json` or `src/game/`, then in the tests.
 
@@ -11,7 +11,7 @@ A turn-based 2D ninja RPG for the browser, in the spirit of the Facebook-era nin
 | Data | `src/data/*.json` | nothing | All content and every tunable number. |
 | Rules | `src/game/` | data | Pure TypeScript. No React, DOM, timers or `Math.random`. |
 | Save | `src/state/save.ts` | data, rules | The only file that touches `localStorage`. |
-| UI | `src/battle/`, `src/sprites/` | all of the above | Displays results. Never calculates damage, chances or costs. |
+| UI | `src/battle/`, `src/ui/`, `src/sprites/` | all of the above | Displays results. Never calculates damage, chances or costs. |
 
 - Adding a jutsu, weapon, outfit, enemy or mission must need only a JSON edit.
 - Percentages in JSON are whole points: `25` means 25%.
@@ -24,16 +24,18 @@ A turn-based 2D ninja RPG for the browser, in the spirit of the Facebook-era nin
 
 | Player stat | Formula |
 |---|---|
-| Max HP | `200 + 30(L-1) + 12·earth + outfit.hp` |
-| Max CP | `100 + 10(L-1) + 6·water + outfit.cp` |
+| Max HP | `(200 + 30(L-1) + outfit.hp) × (1 + 1.5·earth/100)`, rounded |
+| Max CP | `100 + 10(L-1) + 8·water + outfit.cp` |
 | Attack | `20 + 3(L-1) + weapon.attack` |
 | Defense | `outfit.defense` |
-| Agility | `20 + (L-1) + wind + weapon.agility + outfit.agility`, minimum 1 |
-| Crit % | `5 + 0.5·lightning + weapon.crit` |
+| Agility | `20 + (L-1) + floor(wind/4) + weapon.agility + outfit.agility`, minimum 1 |
+| Crit % | `5 + lightning + weapon.crit` |
 | Dodge % | `5 + 0.5·wind + outfit.dodge` |
-| Damage bonus % | `1·fire`, on all direct hits |
+| Damage bonus % | `1.5·fire`, on all direct hits |
+| Jutsu bonus % | `1.5·water`, on jutsu only |
+| Crit bonus % | `2·lightning`, added to the crit multiplier |
 
-Enemies list their final stats in `enemies.json` and have no affinity points.
+Enemies list their stats at their base level in `enemies.json` and have no affinity points. An enemy can be fought above its base level, never below. Each extra level adds 40 HP, 10 CP, 4 Attack and 1 Agility.
 
 ## 3. Turn order
 
@@ -71,16 +73,17 @@ Cooldown `n` means the jutsu is unavailable for the user's next `n` turns. Stunn
 Random rolls happen in this fixed order. Each roll is drawn only if it is reached.
 
 1. **Dodge.** `chance = clamp(def.dodge + 0.5 × (def.agility - atk.agility), 0, 40)`. Stunned fighters have 0. A dodge ends the hit.
-2. **Crit.** `chance = clamp(atk.crit, 0, 50)`. Multiplier 1.5.
+2. **Crit.** `chance = clamp(atk.crit, 0, 50)`. Multiplier `1.5 + critBonus/100`.
 3. **Variance.** Uniform from 0.90 to 1.10.
 4. **Damage.** Multiply everything, round once, minimum 1:
 
 ```
 damage = attack × power/100
-       × (1 + (damageBonus + affinityBonus)/100)
+       × (1 + (damageBonus + jutsuBonus + affinityBonus)/100)
        × matchup × crit × variance
        × 100 / (100 + defense)
-affinityBonus = 2 × attacker's points in the jutsu's element (0 for Attack)
+affinityBonus = 2 × attacker's points in the jutsu's element
+jutsuBonus and affinityBonus are 0 for Attack
 ```
 
 5. **Status.** If the target is still standing, roll the status chance.
@@ -130,7 +133,11 @@ turnStart ─┬─> playerInput ─┐
 
 - XP to go from `L` to `L+1`: `40L + 10L²`. Extra XP carries over. Level cap: 20, the Genin cap in section 15.
 - Each level grants 2 affinity points.
-- A win pays the enemy's reward. A loss pays nothing and costs nothing.
+- A win pays the enemy's reward, plus 50% of it for each level the enemy is above its base. A loss pays nothing and costs nothing.
+- The reward is paid once, when the battle reaches `won`. Leaving before then forfeits it.
+- Points can be spent at any time and refunded for free. Changes apply from the next battle.
+- In the sandbox, opponents fight at the player's level or their base level, whichever is higher.
+- A modal reports each result: XP, gold, any level-up with its stat gains, and unspent points.
 - HP and CP are full at the start of every battle.
 
 ## 11. Village (Milestone 3)
@@ -141,7 +148,7 @@ turnStart ─┬─> playerInput ─┐
 
 ## 12. Save data
 
-`localStorage` key `lantern-shinobi.save`, JSON, with a `version` number. Loading fills missing fields from defaults and replaces unknown ids. If storage is unavailable, the game runs without saving. Any change to the shape raises `version` and adds a migration.
+`localStorage` key `shinobi-way.save`, JSON, with a `version` number. Loading fills missing fields from defaults and replaces unknown ids. If spent and unspent points do not add up to `2(L-1)`, all points are refunded. The old key `lantern-shinobi.save` is read when the new one is empty. If storage is unavailable, the game runs without saving. Any change to the shape raises `version` and adds a migration.
 
 ## 13. Sprites
 
@@ -154,8 +161,8 @@ Poses are CSS transforms on the whole fighter or its weapon arm: `idle, attack, 
 | | Scope | Status |
 |---|---|---|
 | 1 | Battle sandbox: two placeholder sprites, HP/CP bars, state machine, three actions | **Done** |
-| 2 | XP, levels, affinity points, victory and defeat modal | Next |
-| 3 | Village hub: Mission Board, Shop, Academy | |
+| 2 | XP, levels, affinity points, victory and defeat modal | **Done** |
+| 3 | Village hub: Mission Board, Shop, Academy | Next |
 | 4 | Final sprites, hit-stop, screen shake, floating damage numbers, sound | |
 | 5 | Party battles: up to 3 against 3, with target selection | |
 | 6 | Ranks: Chunin Exam, second element, Grade B missions, levels 20 to 40 | |
@@ -166,7 +173,7 @@ Poses are CSS transforms on the whole fighter or its weapon arm: `idle, attack, 
 
 Milestones 5 to 10 are outlined in section 15. Each needs its own detailed rules in this file before any code.
 
-Milestone 1 leaves out everything listed for later milestones. The data for them already exists but no screen uses it.
+Weapons, outfits, missions and gold have data but no screen until Milestone 3.
 
 ### Balance targets
 
@@ -175,6 +182,12 @@ For a level 1 player over many seeded battles, checked by `npm run balance`:
 - Against the Road Bandit, mixing all three actions wins at least 5 points more often than never charging, which beats only attacking.
 - Good play wins over 90% against the Straw Sentinel, 60 to 85% against the Road Bandit, and under 15% against Gorou Redhorn.
 - An even fight lasts 6 to 14 player turns.
+
+For a level 10 player with starting gear against ordinary enemies at level 10:
+
+- Putting every point in any one affinity wins at least 8 points more often than leaving them unspent.
+- The best and worst single affinities are within 20 points of each other.
+- Putting every point in the player's own element wins 75 to 95%.
 
 ## 15. Long-term progression (Milestones 5 to 10)
 

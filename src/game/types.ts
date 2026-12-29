@@ -44,7 +44,8 @@ export interface ActiveStatus { id: StatusId; turns: number; amount: number }
 export interface Combatant {
   side: Side; name: string; level: number; element: ElementId;
   maxHp: number; maxCp: number; attack: number; defense: number; agility: number; crit: number; dodge: number;
-  damageBonus: number; affinity: Affinity;
+  /** Percent bonuses: all direct hits, jutsu only, and extra crit damage. */
+  damageBonus: number; jutsuBonus: number; critBonus: number; affinity: Affinity;
   jutsu: string[]; weaponStatus: StatusChance | null; ai: Enemy['ai'] | null;
   hp: number; cp: number; gauge: number; statuses: ActiveStatus[]; cooldowns: Record<string, number>; stunWard: boolean;
 }

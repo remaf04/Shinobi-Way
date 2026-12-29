@@ -1,4 +1,4 @@
-# Lantern Shinobi
+# Shinobi Way
 
 Read `spec.md` before changing any game logic. It locks the combat math, data shapes and milestone scope. Change the spec first, then the code.
 

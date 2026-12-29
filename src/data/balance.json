@@ -3,14 +3,16 @@
   "base": { "hp": 200, "cp": 100, "attack": 20, "agility": 20, "crit": 5, "dodge": 5 },
   "perLevel": { "hp": 30, "cp": 10, "attack": 3, "agility": 1 },
   "perAffinity": {
-    "fire": { "damagePct": 1 },
-    "water": { "cp": 6 },
-    "wind": { "agility": 1, "dodge": 0.5 },
-    "lightning": { "crit": 0.5 },
-    "earth": { "hp": 12 }
+    "fire": { "damagePct": 1.5 },
+    "water": { "cp": 8, "jutsuPct": 1.5 },
+    "wind": { "agility": 0.25, "dodge": 0.5 },
+    "lightning": { "crit": 1, "critDamagePct": 2 },
+    "earth": { "hpPct": 1.5 }
   },
+  "enemyPerLevel": { "hp": 40, "cp": 10, "attack": 4, "agility": 1 },
   "affinityJutsuPct": 2,
   "statPointsPerLevel": 2,
+  "enemyRewardGrowthPct": 50,
   "xpCurve": { "linear": 40, "quadratic": 10 },
   "turnGauge": 1000,
   "basicAttackPower": 100,
